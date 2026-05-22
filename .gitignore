@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+
+# Build / cache
+.DS_Store
+.cache/
+build/
+/app/build/
+/public/build/
+/public/_dev/
+/app/public/build/
+
+# Database (local SQLite from template — not used in production)
+/prisma/dev.sqlite
+/prisma/dev.sqlite-journal
+database.sqlite
+
+# Environment (never commit secrets)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Lockfiles — commit pnpm-lock.yaml for reproducible CI/installs
+package-lock.json
+yarn.lock
+
+# Shopify CLI dev artifacts
+.shopify/*
+.shopify.lock
+
+# Extension build outputs
+/extensions/*/dist
+
+# Test / coverage
+coverage/
+playwright-report/
+test-results/
+blob-report/
+.vitest/
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*

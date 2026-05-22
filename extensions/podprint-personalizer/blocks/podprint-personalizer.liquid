@@ -1,0 +1,53 @@
+{% comment %} PODPrint personalizer — see PODPRINT_PRD.md section 7.2 {% endcomment %}
+{% assign config = product.metafields.podprint.config.value %}
+{% if config != blank %}
+  <div
+    class="podprint"
+    data-podprint
+    data-product-id="{{ product.id }}"
+    data-product-handle="{{ product.handle }}"
+    data-variant-id="{{ product.selected_or_first_available_variant.id }}"
+    data-config='{{ config | json | escape }}'
+    data-shop="{{ shop.permanent_domain }}"
+    data-currency="{{ cart.currency.iso_code }}"
+    data-customer-id="{{ customer.id | default: '' }}"
+    data-app-origin="{{ block.settings.app_origin | default: 'https://podprint.fly.dev' }}"
+    style="--podprint-accent: {{ block.settings.accent_color | default: '#111111' }}; --podprint-radius: {{ block.settings.border_radius | default: 8 }}px;"
+  >
+    <button type="button" class="podprint__cta" data-podprint-open aria-label="Personalize this product">
+      <span class="podprint__cta-icon" aria-hidden="true">✨</span>
+      <span class="podprint__cta-label">{{ block.settings.button_label | default: 'Personalize this product' }}</span>
+    </button>
+    <div class="podprint__summary" data-podprint-summary hidden>
+      <img data-podprint-thumb alt="Your design preview" />
+      <button type="button" data-podprint-edit class="podprint__edit-link">Edit design</button>
+    </div>
+    <form action="/cart/add" method="post" data-podprint-form>
+      <input type="hidden" name="id" data-podprint-variant value="{{ product.selected_or_first_available_variant.id }}">
+      <input type="hidden" name="quantity" value="1">
+      <input type="hidden" name="properties[_podprint_design_id]" data-podprint-design-id-out>
+      <input type="hidden" name="properties[_podprint_preview_url]" data-podprint-preview-url-out>
+      <input type="hidden" name="properties[Personalization]" data-podprint-summary-out>
+      <button type="submit" class="podprint__add" data-podprint-add disabled>
+        {{ block.settings.add_label | default: 'Add to cart' }}
+      </button>
+    </form>
+  </div>
+  <link rel="stylesheet" href="{{ 'podprint.css' | asset_url }}">
+  <script src="{{ 'podprint.js' | asset_url }}" defer></script>
+{% endif %}
+
+{% schema %}
+{
+  "name": "PODPrint Personalizer",
+  "target": "section",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "color", "id": "accent_color", "label": "Accent color", "default": "#111111" },
+    { "type": "range", "id": "border_radius", "label": "Border radius", "min": 0, "max": 24, "step": 1, "unit": "px", "default": 8 },
+    { "type": "text", "id": "button_label", "label": "CTA button label", "default": "Personalize this product" },
+    { "type": "text", "id": "add_label", "label": "Add to cart label", "default": "Add to cart" },
+    { "type": "text", "id": "app_origin", "label": "App origin (advanced)", "default": "https://podprint.fly.dev" }
+  ]
+}
+{% endschema %}

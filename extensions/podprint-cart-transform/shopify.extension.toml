@@ -1,0 +1,18 @@
+api_version = "2025-01"
+
+[[extensions]]
+name = "podprint-cart-transform"
+handle = "podprint-cart-transform"
+type = "function"
+uid = "podprint-cart-transform-uid"
+
+  [extensions.build]
+  command = ""
+  path = "dist/function.wasm"
+
+  [extensions.ui]
+  enable_create = true
+
+  [extensions.input]
+  metafield_namespace = "podprint"
+  metafield_key = "config"

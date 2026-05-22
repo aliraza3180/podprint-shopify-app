@@ -1,0 +1,108 @@
+{
+  "name": "podprint",
+  "private": true,
+  "scripts": {
+    "build": "remix vite:build",
+    "dev": "concurrently -n remix,inngest -c blue,magenta \"pnpm dev:remix\" \"pnpm dev:inngest\"",
+    "dev:remix": "shopify app dev",
+    "dev:inngest": "inngest-cli dev -u http://localhost:3000/api/inngest",
+    "dev:stack": "concurrently -n db,remix,inngest -c green,blue,magenta \"docker compose up\" \"pnpm dev:remix\" \"pnpm dev:inngest\"",
+    "config:link": "shopify app config link",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "config:use": "shopify app config use",
+    "env": "shopify app env",
+    "start": "remix-serve ./build/server/index.js",
+    "docker-start": "pnpm run setup && pnpm run start",
+    "setup": "prisma generate && prisma migrate deploy",
+    "db:migrate": "prisma migrate dev",
+    "db:push": "prisma db push",
+    "db:studio": "prisma studio",
+    "lint": "eslint --cache --cache-location ./node_modules/.cache/eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "size": "size-limit",
+    "shopify": "shopify",
+    "prisma": "prisma",
+    "graphql-codegen": "graphql-codegen",
+    "vite": "vite",
+    "build:storefront": "esbuild extensions/podprint-personalizer/src/podprint.ts --bundle --minify --outfile=extensions/podprint-personalizer/assets/podprint.js && esbuild extensions/podprint-personalizer/src/podprint-app.tsx --bundle --minify --outfile=extensions/podprint-personalizer/assets/podprint-app.js"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20.19 <22 || >=22.12"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.750.0",
+    "@aws-sdk/s3-request-presigner": "^3.750.0",
+    "@prisma/client": "^6.2.1",
+    "@remix-run/dev": "^2.16.1",
+    "@remix-run/fs-routes": "^2.16.1",
+    "@remix-run/node": "^2.16.1",
+    "@remix-run/react": "^2.16.1",
+    "@remix-run/serve": "^2.16.1",
+    "@shopify/app-bridge-react": "^4.1.6",
+    "@shopify/polaris": "^13.9.0",
+    "@shopify/shopify-app-remix": "^4.1.0",
+    "@shopify/shopify-app-session-storage-prisma": "^8.0.0",
+    "inngest": "^3.31.0",
+    "isbot": "^5.1.0",
+    "pdfkit": "^0.16.0",
+    "preact": "^10.26.4",
+    "prisma": "^6.2.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "replicate": "^1.0.1",
+    "resend": "^4.1.2",
+    "sharp": "^0.33.5",
+    "vite-tsconfig-paths": "^5.0.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.51.0",
+    "@remix-run/eslint-config": "^2.16.1",
+    "@remix-run/route-config": "^2.16.1",
+    "@shopify/api-codegen-preset": "^1.1.1",
+    "@size-limit/file": "^11.1.6",
+    "@types/eslint": "^9.6.1",
+    "@types/node": "^22.2.0",
+    "@types/pdfkit": "^0.13.8",
+    "@types/react": "^18.2.31",
+    "@types/react-dom": "^18.2.14",
+    "concurrently": "^9.1.2",
+    "esbuild": "^0.25.0",
+    "eslint": "^8.42.0",
+    "eslint-config-prettier": "^10.0.1",
+    "inngest-cli": "^1.5.2",
+    "konva": "^9.3.20",
+    "prettier": "^3.2.4",
+    "size-limit": "^11.1.6",
+    "typescript": "^5.4.5",
+    "vitest": "^3.0.8",
+    "vite": "^6.2.2"
+  },
+  "workspaces": {
+    "packages": [
+      "extensions/*"
+    ]
+  },
+  "trustedDependencies": [
+    "@shopify/plugin-cloudflare"
+  ],
+  "resolutions": {
+    "@graphql-tools/url-loader": "8.0.16",
+    "@graphql-codegen/client-preset": "4.7.0",
+    "@graphql-codegen/typescript-operations": "4.5.0",
+    "minimatch": "9.0.5",
+    "vite": "^6.2.2"
+  },
+  "overrides": {
+    "@graphql-tools/url-loader": "8.0.16",
+    "@graphql-codegen/client-preset": "4.7.0",
+    "@graphql-codegen/typescript-operations": "4.5.0",
+    "minimatch": "9.0.5",
+    "vite": "^6.2.2"
+  }
+}

@@ -1,0 +1,32 @@
+You are building PODPrint, a Shopify app described in PODPRINT_PRD.md.
+
+ALWAYS:
+- Read PODPRINT_PRD.md before generating code
+- Treat sections 2 (tech stack), 4 (DB schema), 8 (AI pipeline), 9 (production files), and 14 (perf budgets) as locked
+- Use Polaris components only for admin UI — never Tailwind or shadcn
+- Use Preact (not React) in the storefront block
+- Use TypeScript strict mode everywhere
+- Mirror price-engine logic between app/lib and the Shopify Function
+- Write unit tests alongside any new lib/* file
+- Keep storefront bootstrap < 6 KB gz and personalizer app < 70 KB gz
+
+NEVER:
+- Add new npm dependencies without explaining why and confirming the bundle impact
+- Use headless Chrome / Puppeteer in production pipeline
+- Store customer PII in line item properties
+- Bypass the moderation pipeline for AI generations
+- Skip the metafield mirror on config save
+- Generate code that calls Replicate directly from the storefront (must go via /api/generate)
+
+FILE STRUCTURE:
+- Admin pages in app/routes/app.*.tsx
+- Shared logic in app/lib/
+- AI providers in app/lib/ai/
+- Production file builders in app/lib/production/
+- Inngest functions in app/inngest/functions/
+- Theme extension in extensions/podprint-personalizer/
+- Functions in extensions/podprint-{cart-transform,validation}/
+
+WHEN STUCK:
+- Refer to PODPRINT_PRD.md acceptance criteria in section 22
+- Ask the human before adding scope not in the PRD

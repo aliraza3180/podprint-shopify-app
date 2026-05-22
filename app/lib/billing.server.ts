@@ -1,0 +1,37 @@
+export const PLANS = {
+  starter: {
+    monthlyCents: 2900,
+    aiGenerationsLimit: 50,
+    productionFilesLimit: 500,
+    printMethodsEnabled: ["dtf"],
+    storageGB: 5,
+    support: "community",
+  },
+  growth: {
+    monthlyCents: 7900,
+    aiGenerationsLimit: 250,
+    productionFilesLimit: 2000,
+    printMethodsEnabled: ["dtf", "dtg", "sublimation", "sticker"],
+    storageGB: 20,
+    customBranding: true,
+    support: "email",
+  },
+  pro: {
+    monthlyCents: 19900,
+    aiGenerationsLimit: 1000,
+    productionFilesLimit: 10000,
+    printMethodsEnabled: ["dtf", "dtg", "sublimation", "sticker", "vinyl"],
+    storageGB: 100,
+    customBranding: true,
+    apiAccess: true,
+    support: "priority",
+  },
+  plus: {
+    monthlyCents: 49900,
+    aiGenerationsLimit: null,
+    productionFilesLimit: null,
+    multiStore: true,
+    dedicatedSuccess: true,
+    support: "dedicated",
+  },
+} as const;

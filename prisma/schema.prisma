@@ -1,0 +1,160 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id                  String    @id
+  shop                String
+  state               String
+  isOnline            Boolean   @default(false)
+  scope               String?
+  expires             DateTime?
+  accessToken         String
+  userId              BigInt?
+  firstName           String?
+  lastName            String?
+  email               String?
+  accountOwner        Boolean   @default(false)
+  locale              String?
+  collaborator        Boolean?  @default(false)
+  emailVerified       Boolean?  @default(false)
+  refreshToken        String?
+  refreshTokenExpires DateTime?
+}
+
+model Shop {
+  id                  String   @id @default(cuid())
+  shopDomain          String   @unique
+  installedAt         DateTime @default(now())
+  uninstalledAt       DateTime?
+  plan                String   @default("starter")
+  aiGenerationsUsed   Int      @default(0)
+  aiGenerationsLimit  Int      @default(50)
+  billingPeriodStart  DateTime @default(now())
+  fulfillmentEmail    String?
+  brandColor          String   @default("#000000")
+  brandLogoUrl        String?
+  contentModeration   String   @default("strict")
+  defaultPrintMethod  String   @default("dtf")
+  configs             ProductConfig[]
+  designs             Design[]
+  generations         AIGeneration[]
+  productionFiles     ProductionFile[]
+  flagged             FlaggedDesign[]
+}
+
+model ProductConfig {
+  id              String   @id @default(cuid())
+  shopId          String
+  shop            Shop     @relation(fields: [shopId], references: [shopDomain])
+  productGid      String
+  printMethod     String
+  printAreas      Json
+  allowedModes    Json
+  textConfig      Json?
+  aiConfig        Json?
+  mockupUrl       String
+  enabled         Boolean  @default(true)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([shopId, productGid])
+  @@index([shopId])
+}
+
+model Design {
+  id                String   @id @default(cuid())
+  shopId            String
+  shop              Shop     @relation(fields: [shopId], references: [shopDomain])
+  productGid        String
+  printAreaKey      String
+  layersJson        Json
+  previewUrl        String
+  rawAssetUrls      Json
+  customerEmail     String?
+  customerNote      String?
+  status            String   @default("pending")
+  moderationScore   Float?
+  cartLineRefs      Json     @default("[]")
+  createdAt         DateTime @default(now())
+  productionFiles   ProductionFile[]
+
+  @@index([shopId])
+  @@index([shopId, status])
+}
+
+model AIGeneration {
+  id              String   @id @default(cuid())
+  shopId          String
+  shop            Shop     @relation(fields: [shopId], references: [shopDomain])
+  prompt          String
+  enhancedPrompt  String
+  stylePreset     String?
+  provider        String
+  model           String
+  resultUrls      Json
+  costCents       Int      @default(0)
+  durationMs      Int
+  status          String
+  errorMessage    String?
+  customerSession String?
+  createdAt       DateTime @default(now())
+
+  @@index([shopId, createdAt])
+}
+
+model ProductionFile {
+  id                String   @id @default(cuid())
+  shopId            String
+  shop              Shop     @relation(fields: [shopId], references: [shopDomain])
+  designId          String
+  design            Design   @relation(fields: [designId], references: [id])
+  shopifyOrderId    String?
+  shopifyLineItemId String?
+  printMethod       String
+  fileUrl           String
+  fileFormat        String
+  dpi               Int
+  widthPx           Int
+  heightPx          Int
+  fileSizeBytes     Int
+  workOrderUrl      String?
+  status            String   @default("pending")
+  deliveredAt       DateTime?
+  createdAt         DateTime @default(now())
+
+  @@index([shopId, status])
+  @@index([shopifyOrderId])
+}
+
+model FlaggedDesign {
+  id              String   @id @default(cuid())
+  shopId          String
+  shop            Shop     @relation(fields: [shopId], references: [shopDomain])
+  designId        String
+  reason          String
+  detectedAt      DateTime @default(now())
+  reviewedAt      DateTime?
+  reviewedBy      String?
+  resolution      String?
+  notes           String?
+
+  @@index([shopId, resolution])
+}
+
+model PlanUsageLog {
+  id              String   @id @default(cuid())
+  shopId          String
+  metric          String
+  amount          Int      @default(1)
+  costCents       Int      @default(0)
+  meta            Json?
+  createdAt       DateTime @default(now())
+
+  @@index([shopId, metric, createdAt])
+}

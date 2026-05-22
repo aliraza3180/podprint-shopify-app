@@ -1,0 +1,12 @@
+[
+  {
+    "name": "podprint bootstrap",
+    "path": "extensions/podprint-personalizer/assets/podprint.js",
+    "limit": "6 KB"
+  },
+  {
+    "name": "podprint personalizer app",
+    "path": "extensions/podprint-personalizer/assets/podprint-app.js",
+    "limit": "70 KB"
+  }
+]

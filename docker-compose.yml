@@ -1,0 +1,34 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: podprint
+      POSTGRES_PASSWORD: podprint
+      POSTGRES_DB: podprint
+    volumes:
+      - podprint_pg:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U podprint"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  minio:
+    image: minio/minio:latest
+    restart: unless-stopped
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    environment:
+      MINIO_ROOT_USER: podprint
+      MINIO_ROOT_PASSWORD: podprintdev
+    command: server /data --console-address ":9001"
+    volumes:
+      - podprint_minio:/data
+
+volumes:
+  podprint_pg:
+  podprint_minio:

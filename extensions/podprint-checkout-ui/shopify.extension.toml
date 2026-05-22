@@ -1,0 +1,7 @@
+api_version = "2025-01"
+
+[[extensions]]
+name = "podprint-checkout-ui"
+handle = "podprint-checkout-ui"
+type = "checkout_ui_extension"
+uid = "podprint-checkout-ui-uid"

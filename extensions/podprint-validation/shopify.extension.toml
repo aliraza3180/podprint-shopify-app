@@ -1,0 +1,7 @@
+api_version = "2025-01"
+
+[[extensions]]
+name = "podprint-validation"
+handle = "podprint-validation"
+type = "function"
+uid = "podprint-validation-uid"
